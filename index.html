@@ -10,11 +10,16 @@
     <div id="root"></div>
     <script src="./script.js"></script>
     <script>
+        function App() {
+            return TinyReact.createElement(
+                "h1",
+                null,
+                "Hello Tiny React"
+            );
+        }
         const root = document.getElementById("root");
         const el = TinyReact.createElement(
-            "button",
-            { id: "myBtn", onClick: () => alert("Clicked!") },
-            "Click me"
+           App
         )
         TinyReact.render(el, root);
     </script>

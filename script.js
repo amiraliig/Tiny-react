@@ -12,6 +12,10 @@ const TinyReact = (function (){
 		if(typeof element === "string" || typeof element === "number"){
 			return document.createTextNode(element);
 		}
+		if(typeof element.type === "function"){
+			const renderedElement =  element.type(element.props);
+			return createDomNode(renderedElement)
+		}
 		const domNode = document.createElement(element.type);
 		Object.keys(element.props).forEach((key)=>{
 			if(key === "children") return ;
