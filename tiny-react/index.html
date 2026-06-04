@@ -1,0 +1,64 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script src="./script.js"></script>
+    <script>
+        function Counter() {
+
+            const [count, setCount] =
+                TinyReact.useState(0);
+
+            const [name, setName] =
+                TinyReact.useState("Eliott");
+
+            return TinyReact.createElement(
+                "div",
+                null,
+
+                TinyReact.createElement(
+                    "h1",
+                    null,
+                    count
+                ),
+
+                TinyReact.createElement(
+                    "h2",
+                    null,
+                    name
+                ),
+
+                TinyReact.createElement(
+                    "button",
+                    {
+                        onClick: () =>
+                            setCount(count + 1)
+                    },
+                    "Count"
+                ),
+
+                TinyReact.createElement(
+                    "button",
+                    {
+                        onClick: () =>
+                            setName("Aanjla")
+                    },
+                    "Name"
+                )
+            );
+        }
+
+        TinyReact.render(
+            TinyReact.createElement(Counter),
+            document.getElementById("root")
+        );
+    </script>
+</body>
+
+</html>
